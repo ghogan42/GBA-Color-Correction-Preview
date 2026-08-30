@@ -61,6 +61,16 @@ const PRESETS = [
     luminance: 1.0,
     matrix: [0.865, 0.1225, 0.0125, 0.0575, 0.925, 0.0125, 0.0575, 0.1225, 0.82],
   },
+  {
+    // Average of GBA, NDS, NDS Lite, NSO GBA (None and GBA SP excluded).
+    // Coefficients computed with a Python script averaging each matrix
+    // cell and luminance across those 4 presets; gamma fixed at 2.2 in / 2.0 out.
+    name: "Unused AVG",
+    inGamma: 2.2,
+    outGamma: 2.0,
+    luminance: 0.9375,
+    matrix: [0.88375, 0.181875, -0.065625, 0.070625, 0.778125, 0.15, 0.082, 0.1025, 0.8155],
+  },
 ];
 
 const DEFAULT_DEPTHS = {
