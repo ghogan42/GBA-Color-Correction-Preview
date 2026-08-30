@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GBA Color Correction Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>GBA Color Correction Lab</h1>
+  <p class="subtitle">
+    Bit-accurate reproduction of the Gamebub handheld's GBA color correction pipeline
+    (gamma LUT &rarr; 3&times;3 matrix &rarr; gamma LUT), including its fixed-point
+    quantization, so precision/banding artifacts match the real hardware.
+  </p>
+</header>
+
+<main>
+  <section class="panel controls">
+    <div class="control-group">
+      <h2>Image</h2>
+      <label class="file-label">
+        Load screenshot (PNG)
+        <input type="file" id="fileInput" accept="image/png,image/*">
+      </label>
+      <button id="resetImageBtn">Reload default.png</button>
+    </div>
+
+    <div class="control-group">
+      <h2>Preset</h2>
+      <select id="presetSelect">
+        <option value="0">None</option>
+        <option value="1" selected>GBA</option>
+        <option value="2">GBA SP</option>
+        <option value="3">NDS</option>
+        <option value="4">NDS Lite</option>
+        <option value="5">NSO GBA</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <h2>Gamma / Luminance</h2>
+      <label>Input gamma <input type="number" id="inGamma" step="0.01"></label>
+      <label>Output gamma <input type="number" id="outGamma" step="0.01"></label>
+      <label>Luminance <input type="number" id="luminance" step="0.001"></label>
+    </div>
+
+    <div class="control-group">
+      <h2>Color matrix</h2>
+      <p class="hint">Row = output channel (R,G,B). Columns = input R,G,B contribution.</p>
+      <div class="matrix-grid" id="matrixGrid"></div>
+    </div>
+
+    <div class="control-group">
+      <h2>Fixed-point precision</h2>
+      <p class="hint">Matches the FPGA's ColorCorrection module. Change these to explore banding.</p>
+      <label>Input depth (bits/ch, RGB in) <input type="number" id="inputDepth" min="1" max="12" step="1"></label>
+      <label>Internal depth (bits, post-matrix) <input type="number" id="internalDepth" min="1" max="16" step="1"></label>
+      <label>Matrix (Q) depth (fixed-point bits) <input type="number" id="matrixDepth" min="1" max="16" step="1"></label>
+      <label>Output table depth (bits, LUT index) <input type="number" id="outputTableDepth" min="1" max="12" step="1"></label>
+      <label>Output depth (bits/ch, RGB out) <input type="number" id="outputDepth" min="1" max="12" step="1"></label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="simulateInputQuant" checked>
+        Quantize source 8-bit PNG down to input depth (simulates native GBA RGB555 framebuffer)
+      </label>
+    </div>
+
+    <div class="control-group">
+      <h2>Preview</h2>
+      <label class="checkbox-label">
+        <input type="checkbox" id="fitWidth" checked>
+        Fit preview to page width
+      </label>
+      <label>Pixel scale (x) <input type="number" id="scaleInput" min="1" step="1" value="4"></label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="showOriginal">
+        Show original (uncorrected) image instead
+      </label>
+    </div>
+
+    <div class="control-group">
+      <h2>Export</h2>
+      <button id="saveBtn">Save corrected PNG (at preview scale)</button>
+    </div>
+  </section>
+
+  <section class="panel preview-panel">
+    <div id="previewWrap">
+      <canvas id="previewCanvas"></canvas>
+    </div>
+    <p class="hint" id="dimsInfo"></p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
