@@ -1,4 +1,6 @@
-# GBA Color Correction Lab
+# GBA Color Correction Preview
+
+This is hosted by github here: [GBA Color Correction Preview](https://ghogan42.github.io/GBA-Color-Correction-Preview/)
 
 A standalone web app that reproduces the Gamebub handheld's GBA color
 correction pipeline in the browser, including its fixed-point precision, so
@@ -7,19 +9,6 @@ banding/quantization artifacts can be inspected directly.
 Reproduces:
 - `gamebub/firmware/handheld/src/bitstream/util/color_correction.rs` (presets, gamma table + matrix quantization)
 - `gamebub/fpga/src/main/scala/lib/video/ColorCorrection.scala` (per-pixel hardware math: input gamma LUT -> Q10 3x3 matrix -> output gamma LUT)
-
-## Running
-
-Browsers block reading pixel data (`getImageData`) from images loaded over
-`file://`, so serve the folder over local HTTP instead of double-clicking
-`index.html`:
-
-```sh
-cd gba-color-correction-lab
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000.
 
 ## Usage
 
