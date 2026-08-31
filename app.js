@@ -62,14 +62,15 @@ const PRESETS = [
     matrix: [0.865, 0.1225, 0.0125, 0.0575, 0.925, 0.0125, 0.0575, 0.1225, 0.82],
   },
   {
-    // Average of GBA, NDS, NDS Lite, NSO GBA (None and GBA SP excluded).
+    // Weighted Average of GBA, NDS, NDS Lite.
     // Coefficients computed with a Python script averaging each matrix
-    // cell and luminance across those 4 presets; gamma fixed at 2.2 in / 2.0 out.
-    name: "Unused AVG",
+    name: "AVG (not in Game Bub)",
     inGamma: 2.2,
-    outGamma: 2.0,
-    luminance: 0.9375,
-    matrix: [0.88375, 0.181875, -0.065625, 0.070625, 0.778125, 0.15, 0.082, 0.1025, 0.8155],
+    outGamma: 1.9,
+    luminance: 0.912,
+    matrix: [0.882, 0.214, -0.096, 0.085, 0.695, 0.22, 0.1066, 0.121, 0.7724
+
+    ],
   },
 ];
 
